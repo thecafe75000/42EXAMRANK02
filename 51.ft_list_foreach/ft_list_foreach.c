@@ -26,20 +26,19 @@ void	ft_list_foreach(t_list *begin_list, void (*f)(void *))
 	}
 }
 
+#include <stddef.h>
 #include <stdio.h>
 
 void	print_str(void *data)
 {
 	printf("%s\n", (char *)data);
 }
-#include <stddef.h>
 
 int	main(void)
 {
 	t_list node3 = {NULL, "third"};
 	t_list node2 = {&node3, "second"};
 	t_list node1 = {&node2, "first"};
-
 	ft_list_foreach(&node1, print_str);
 	return (0);
 }
