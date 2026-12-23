@@ -12,7 +12,7 @@
 */
 #include <stdlib.h>
 
-static int	get_length(long nbr)
+static int	get_num_length(long nbr)
 {
 	int	len;
 
@@ -33,7 +33,7 @@ char	*ft_itoa(int nbr)
 	char	*str;
 	long	num;
 
-	len = get_length(nbr);
+	len = get_num_length(nbr);
 	num = nbr;
 	str = malloc(sizeof(char) * (len + 1));
 	if (!str)
@@ -53,4 +53,18 @@ char	*ft_itoa(int nbr)
 		len--;
 	}
 	return (str);
+}
+
+#include <stdio.h>
+
+int	main(void)
+{
+	char *str;
+
+	 str = ft_itoa(-2147483648);
+	// str = ft_itoa(0);
+	//str = ft_itoa(483648);
+	printf("%s\n", str);
+	free(str);
+	return (0);
 }
