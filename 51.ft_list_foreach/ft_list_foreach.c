@@ -12,6 +12,7 @@
 	这两种写法效果完全相同：
 	(*f)(begin_list->data);
 	f(begin_list->data);
+	因为C语言允许直接使用函数指针进行函数调用，编译器会自动处理函数指针的解引用*f
 */
 #include "ft_list.h"
 
@@ -35,9 +36,13 @@ void	print_str(void *data)
 
 int	main(void)
 {
-	t_list node3 = {NULL, "third"};
-	t_list node2 = {&node3, "second"};
-	t_list node1 = {&node2, "first"};
+	t_list	node3;
+	t_list	node2;
+	t_list	node1;
+
+	node3 = (t_list){NULL, "third"};
+	node2 = (t_list){&node3, "second"};
+	node1 = (t_list){&node2, "first"};
 	ft_list_foreach(&node1, print_str);
 	return (0);
 }
