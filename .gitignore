@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# C object files
+*.o
+
+# C static libraries
+*.a
+
+# Executable files
+a.out
