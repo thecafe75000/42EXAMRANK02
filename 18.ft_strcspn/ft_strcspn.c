@@ -1,11 +1,9 @@
 /*
-	从字符串 s 的开头开始，统计连续出现的、没有出现在 reject 字符串中的字符数量。
-	一旦在 s 中遇到第一个同时存在于 reject 中的字符，就停止统计。
-	注意：它返回的是字符数量，而不是字符位置指针，也不是两个字符串的长度。
-	例如：
-	s = "42Paris";
-	reject = "ria";
-	最终返回3，因为42P都没有出现在ria里，当a出现时，发现字母a是第1个出现在ria里的字母，马上停止统计
+	从 s 的第一个字符开始检查，遇到 reject 中任意一个字符就停止，返回停止位置的索引
+	即：计算字符串 s 从开头开始，连续有多少个字符不属于 reject 中的任何字符
+
+	- strspn：一直数到第一个不属于集合的字符, 返回连续匹配的长度
+	- strcspn：一直数到第一个属于集合的字符，返回连续不匹配的长度
 */
 #include <stddef.h>
 
@@ -21,11 +19,9 @@ size_t	ft_strcspn(const char *s, const char *reject)
 		while (reject[j])
 		{
 			if (s[i] == reject[j])
-				break ;
+				return (i);
 			j++;
 		}
-		if (reject[j] != '\0')
-			break ;
 		i++;
 	}
 	return (i);
@@ -35,8 +31,9 @@ size_t	ft_strcspn(const char *s, const char *reject)
 
 int	main(void)
 {
-	int count = 0;
-	count = ft_strcspn("42paris", "ria");
-	printf("%d\n", count);
+	// 第一个字符 1 就属于数字集合，因此立即停止，返回 0
+	printf("%zu\n", ft_strcspn("123abc", "0123456789"));
+	// 第4个字符 1 就属于数字集合，因此立即停止，返回 3
+	printf("%zu\n", ft_strcspn("abc123abc", "0123456789"));
 	return (0);
 }
