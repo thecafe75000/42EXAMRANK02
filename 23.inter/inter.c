@@ -49,6 +49,7 @@ int	main(int ac, char **av)
 	i = 0;
 	while (av[1][i])
 	{
+		// 存在于第二个字符串中，并且是第一次出现在第一个字符串中的字符
 		if (is_in_s2(av[1][i], av[2]) && !is_showed(av[1][i], av[1], i))
 			write(1, &av[1][i], 1);
 		i++;
