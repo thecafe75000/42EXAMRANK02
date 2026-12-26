@@ -6,10 +6,10 @@
 */
 unsigned int	lcm(unsigned int a, unsigned int b)
 {
-	unsigned	x;
-	unsigned	y;
-	unsigned	temp;
-	unsigned	gcd;
+	unsigned int x;
+	unsigned int y;
+	unsigned int temp;
+	unsigned int gcd;
 
 	if (a == 0 || b == 0)
 		return (0);
