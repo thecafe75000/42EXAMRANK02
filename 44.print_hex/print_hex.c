@@ -15,6 +15,7 @@ int	ft_atoi(char *s)
 	}
 	return (res);
 }
+
 void	print_hex_rec(int n)
 {
 	char	*hex;
