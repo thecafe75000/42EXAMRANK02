@@ -50,6 +50,7 @@ int	main(int ac, char **av)
 		{
 			if (is_letter(av[i][j]))
 			{
+				// 当前字符是字母，并且下一个字符是空格：当前字母大写, 否则当前字母小写
 				if (is_space(av[i][j + 1]))
 					av[i][j] = to_upper(av[i][j]);
 				else
