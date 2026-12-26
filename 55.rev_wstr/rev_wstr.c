@@ -12,7 +12,6 @@
 		控制单词之间是否打印空格，避免开头多打印一个空格
 */
 
-#include <stdlib.h>
 #include <unistd.h>
 
 int	main(int argc, char **argv)
