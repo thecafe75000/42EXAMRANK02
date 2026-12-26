@@ -16,14 +16,20 @@ int	ft_atoi(char *s)
 	return (res);
 }
 
+/*
+	- n / b：去掉最后一位
+	- n % b：取得最后一位
+*/
 void	print_hex_rec(int n)
 {
 	char	*hex;
+	char	c;
 
 	hex = "0123456789abcdef";
 	if (n >= 16)
 		print_hex_rec(n / 16);
-	write(1, &hex[n % 16], 1);
+	c = hex[n % 16];
+	write(1, &c, 1);
 }
 
 int	main(int ac, char **av)
