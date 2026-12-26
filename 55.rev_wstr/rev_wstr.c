@@ -21,14 +21,14 @@ int	main(int argc, char **argv)
 	int	start;
 	int	end;
 
-	int is_printed; // 是否已经打印过单词
+	int is_printed; // 是否已经打印过字符
 	if (argc == 2)
 	{
 		i = 0;
 		while (argv[1][i])
 			i++;
 		i--;
-		is_printed = 0; // 目前还没有打印任何单词
+		is_printed = 0; // 目前还没有打印任何字符
 		while (i >= 0)
 		{
 			while (i >= 0 && (argv[1][i] == ' ' || argv[1][i] == '\t'))
