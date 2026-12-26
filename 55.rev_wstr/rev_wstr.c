@@ -23,14 +23,14 @@ int	main(int argc, char **argv)
 	int	start;
 	int	end;
 
-	int is_printed; // 是否已经打印过字符
+	int is_printed; // 是否已经打印过单词
 	if (argc == 2)
 	{
 		i = 0;
 		while (argv[1][i])
 			i++;
 		i--;
-		is_printed = 0; // 目前还没有打印任何字符
+		is_printed = 0; // 目前还没有打印任何单词
 		while (i >= 0)
 		{
 			while (i >= 0 && (argv[1][i] == ' ' || argv[1][i] == '\t'))
@@ -41,7 +41,7 @@ int	main(int argc, char **argv)
 			start = i + 1;
 			if (end >= 0)
 			{
-				if (is_printed)
+				if (is_printed != 0) // 如果已经打印过一个单词，那么在打印下一个单词之前，先打印一个空格
 					write(1, " ", 1);
 				while (start <= end)
 				{
