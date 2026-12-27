@@ -2,9 +2,7 @@
 // 将一个 2～16 进制的数字字符串，转换成 int 类型的十进制整数
 int	is_space(char c)
 {
-	if (c == ' ' || (c >= 9 && c <= 13))
-		return (1);
-	return (0);
+	return (c == ' ' || (c >= 9 && c <= 13));
 }
 
 int	get_num(char c)
@@ -54,6 +52,6 @@ int	main(void)
 	printf("83 = %d\n", ft_atoi_base("123", 8));
 	printf("5 = %d\n", ft_atoi_base("101", 2));
 	printf("-42 = %d\n", ft_atoi_base("-42", 10));
-	printf("26 = %d\n", ft_atoi_base("1A", 16));
+	printf("255 = %d\n", ft_atoi_base("FF", 16));
 	return (0);
 }
