@@ -1,29 +1,22 @@
 #include "flood_fill.h"
 
 // 使用递归进行填值
-static void	fill(char **tab, t_point size, int x, int y, char target)
+void	fill(char **grid, t_point size, t_point cur, char to_fill)
 {
-	if (x < 0 || y < 0 || x >= size.x || y >= size.y)
-		return ;
-	if (tab[y][x] != target)
-		return ;
-	tab[y][x] = 'F';
-	fill(tab, size, x, y - 1, target);
-	fill(tab, size, x, y + 1, target);
-	fill(tab, size, x - 1, y, target);
-	fill(tab, size, x + 1, y, target);
+	if (cur.y < 0 || cur.y >= size.y || cur.x < 0 || cur.x >= size.x)
+		return;
+	if (grid[cur.y][cur.x] != to_fill)
+		return;
+
+	grid[cur.y][cur.x] = 'F';
+	fill(grid, size, (t_point){cur.x - 1, cur.y}, to_fill);
+	fill(grid, size, (t_point){cur.x + 1, cur.y}, to_fill);
+	fill(grid, size, (t_point){cur.x, cur.y - 1}, to_fill);
+	fill(grid, size, (t_point){cur.x, cur.y + 1}, to_fill);
 }
 
-void	flood_fill(char **tab, t_point size, t_point begin)
+void	flood_fill(char **grid, t_point size, t_point begin)
 {
-	char target;
-
-	if (!tab || size.x <= 0 || size.y <= 0)
-		return ;
-	if (begin.x < 0 || begin.y < 0 || begin.x >= size.x || begin.y >= size.y)
-		return ;
-	target = tab[begin.y][begin.x];
-	if (target == 'F')
-		return ;
-	fill(tab, size, begin.x, begin.y, target);
+	char to_fill = grid[begin.y][begin.x];
+	fill(grid, size, begin, to_fill);
 }
