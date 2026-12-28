@@ -19,6 +19,19 @@ void	fill(char **tab, t_point size, t_point cur, char to_fill)
 	fill(tab, size, (t_point){cur.x, cur.y + 1}, to_fill);
 }
 
+/*
+	Flood Fill（泛洪填充），属于图搜索中的深度优先搜索（DFS，Depth-First Search）
+
+	tab:  二维字符数组
+	size: 二维数组的尺寸
+	begin: 开始填充的位置
+
+	函数的任务：
+	从 begin 指定的位置开始，将与起始位置相连、并且字符相同的区域，全部替换成字符 'F'。
+
+	这里有一个重要条件：只有上下左右相邻的位置才算连接，不包括对角线
+	判断原则：只改变一个坐标，就是上下左右移动；同时改变两个坐标，就是对角线移动
+*/
 void	flood_fill(char **tab, t_point size, t_point begin)
 {
 	char	to_fill = tab[begin.y][begin.x];
