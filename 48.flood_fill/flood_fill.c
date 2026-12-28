@@ -1,13 +1,18 @@
 #include "flood_fill.h"
 
 // 使用递归进行填值
+// to_fill 是需要现充的字符
 void	fill(char **tab, t_point size, t_point cur, char to_fill)
 {
+	// 检查当前坐标是否超出二维数组范围
 	if (cur.y < 0 || cur.y >= size.y || cur.x < 0 || cur.x >= size.x)
 		return ;
+	// 判断当前位置的字符是否是最初需要填充的字符
 	if (tab[cur.y][cur.x] != to_fill)
 		return ;
+	// 把这个位置原来的字符修改为 'F',目的是：标记这个位置已经访问过，防止递归重复访问同一个位置，造成无限递归
 	tab[cur.y][cur.x] = 'F';
+	// 合法下标从 0 开始，最大下标分别是 size.y - 1 和 size.x - 1
 	fill(tab, size, (t_point){cur.x - 1, cur.y}, to_fill);
 	fill(tab, size, (t_point){cur.x + 1, cur.y}, to_fill);
 	fill(tab, size, (t_point){cur.x, cur.y - 1}, to_fill);
@@ -16,9 +21,7 @@ void	fill(char **tab, t_point size, t_point cur, char to_fill)
 
 void	flood_fill(char **tab, t_point size, t_point begin)
 {
-	char	to_fill;
-
-	to_fill = tab[begin.y][begin.x];
+	char	to_fill = tab[begin.y][begin.x];
 	fill(tab, size, begin, to_fill);
 }
 
@@ -29,7 +32,9 @@ void	flood_fill(char **tab, t_point size, t_point begin)
 
 char	**make_area(char **zone, t_point size)
 {
-	char	**new = malloc(sizeof(char *) * size.y);
+	char	**new;
+
+	new = malloc(sizeof(char *) * size.y);
 	for (int i = 0; i < size.y; ++i)
 	{
 		new[i] = malloc(size.x + 1);
