@@ -60,7 +60,7 @@ int	main(int ac, char **av)
 		return (0);
 	}
 	num = ft_atoi(av[1]);
-	if (num <= 0)
+	if (num <= 1) //???
 	{
 		write(1, "0\n", 2);
 		return (0);

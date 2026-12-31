@@ -45,7 +45,7 @@ int	main(int ac, char **av)
 		{
 			if (is_letter(av[i][j]))
 			{
-				if (is_space(av[i][j - 1]))
+				if (j == 0 || is_space(av[i][j - 1])) // ???
 					av[i][j] = to_upper(av[i][j]);
 				else
 					av[i][j] = to_lower(av[i][j]);

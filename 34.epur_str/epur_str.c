@@ -26,7 +26,7 @@
 int	main(int ac, char **av)
 {
 	int	i;
-	int	word;
+	int	isFirst;
 
 	if (ac != 2)
 	{
@@ -34,21 +34,21 @@ int	main(int ac, char **av)
 		return (0);
 	}
 	i = 0;
-	word = 0;
+	isFirst = 1;
 	while (av[1][i])
 	{
 		while (av[1][i] == ' ' || av[1][i] == '\t')
 			i++;
 		// 当前位置还有字符，并且之前已经输出过至少一个单词，那么就在当前单词前面输出一个空格
-		if (av[1][i] && word == 1)
+		if (av[1][i] && !isFirst)
 			write(1, " ", 1);
 		while (av[1][i] && av[1][i] != ' ' && av[1][i] != '\t')
 		{
 			write(1, &av[1][i], 1);
 			i++;
 		}
-		if (word == 0)
-			word = 1;
+		if (isFirst)
+			isFirst = 0;
 	}
 	write(1, "\n", 1);
 	return (0);

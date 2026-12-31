@@ -20,8 +20,11 @@ int	ft_atoi_base(const char *str, int str_base)
 {
 	int	i;
 	int	sign;
-	int	result;
+	long	result;
 	int	num;
+
+	if (str_base < 2 || str_base > 16)	// ???
+		return (NULL);
 
 	i = 0;
 	sign = 1;

@@ -20,7 +20,7 @@ int	*ft_rrange(int start, int end)
 
 	i = 0;
 	scope = get_scope(start, end);
-	result = malloc(sizeof(int) * (scope + 1));
+	result = malloc(sizeof(int) * scope); // ???
 	if (!result)
 		return (NULL);
 	while (i < scope)
